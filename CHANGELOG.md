@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.9.2](https://github.com/knu/ruby-unf_ext/tree/v0.0.9.2) (2026-12-28)
+
+[Full Changelog](https://github.com/knu/ruby-unf_ext/compare/v0.0.9.1...v0.0.9.2)
+
+- Allow separate normalizer instances to run in different Ractors.
+- Keep the input string and normalizer alive while copying the result.
+- Build the Windows gems with Bundler 4.
+
 ## [0.0.9.1](https://github.com/knu/ruby-unf_ext/tree/v0.0.9.1) (2023-11-16)
 
 [Full Changelog](https://github.com/knu/ruby-unf_ext/compare/v0.0.9...v0.0.9.1)
