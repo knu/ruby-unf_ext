@@ -18,9 +18,8 @@ end
 namespace :gem do
   task :native do
     require 'rake_compiler_dock'
-    sh 'bundle package --all'
     native_platforms.each do |plat|
-      RakeCompilerDock.sh "bundle --local && rake native:#{plat} gem", platform: plat
+      RakeCompilerDock.sh "bundle install && bundle exec rake native:#{plat} gem", platform: plat
     end
   end
 end
