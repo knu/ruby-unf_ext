@@ -17,6 +17,10 @@ extern "C" {
   ID FORM_NFKC;
 
   void Init_unf_ext() {
+#ifdef HAVE_RB_EXT_RACTOR_SAFE
+    rb_ext_ractor_safe(true);
+#endif
+
     VALUE mdl = rb_define_module("UNF");
 
     VALUE cls = rb_define_class_under(mdl, "Normalizer", rb_cObject);
@@ -79,9 +83,12 @@ extern "C" {
       rb_raise(rb_eArgError, "Specified Normalization-Form is unknown. Please select one from among :nfc, :nfd, :nfkc, :nfkd.");
 
 #if defined(HAVE_RUBY_ENCODING_H)
-    return rb_enc_str_new(rlt, strlen(rlt), rb_utf8_encoding());
+    VALUE result = rb_enc_str_new(rlt, strlen(rlt), rb_utf8_encoding());
 #else
-    return rb_str_new2(rlt);
+    VALUE result = rb_str_new2(rlt);
 #endif
+    RB_GC_GUARD(source);
+    RB_GC_GUARD(self);
+    return result;
   }
 }

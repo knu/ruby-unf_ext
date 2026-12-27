@@ -2,6 +2,30 @@ require 'helper'
 require 'pathname'
 
 class TestUnf < Test::Unit::TestCase
+  test "normalize strings concurrently in independent Ractors" do
+    omit("Ractor is not available") unless defined?(Ractor)
+
+    workers = ["e\u0301", "a\u0308"].map do |input|
+      Ractor.new(input) do |string|
+        normalizer = UNF::Normalizer.new
+        Array.new(32) { normalizer.normalize(string, :nfc) }.uniq
+      end
+    end
+
+    results = workers.map { |worker| worker.respond_to?(:value) ? worker.value : worker.take }
+    assert_equal [["é"], ["ä"]], results
+  end
+
+  test "normalize strings after GC compaction" do
+    omit("GC does not support compaction") unless GC.respond_to?(:compact)
+
+    normalizer = UNF::Normalizer.new
+    assert_equal "é", normalizer.normalize("e\u0301", :nfc)
+    GC.compact
+    assert_equal "é", normalizer.normalize("e\u0301", :nfc)
+    assert_equal "é", normalizer.normalize("é", :nfc)
+  end
+
   test "raise ArgumentError if an unknown normalization form is given" do
     normalizer = UNF::Normalizer.new
     assert_raises(ArgumentError) { normalizer.normalize("が", :nfck) }
