@@ -52,7 +52,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.353.0
         with:
           ruby-version: '4.1'
 
@@ -81,7 +81,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.353.0
         with:
           ruby-version: '4.1'
 
@@ -116,7 +116,7 @@ jobs:
         with:
           egress-policy: audit
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.353.0
         with:
           ruby-version: '4.1'
           bundler-cache: false
