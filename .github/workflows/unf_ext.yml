@@ -35,3 +35,16 @@ jobs:
       - name: test
         timeout-minutes: 5
         run: bundle exec rake test
+
+  ci-gate:
+    name: CI gate
+    if: always()
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check matrix result
+        env:
+          RESULT: ${{ needs.build.result }}
+        run: test "$RESULT" = success
